@@ -1,5 +1,5 @@
 package hust.soict.computerscience.test.disc;
-import hust.soict.computerscience.aims.disc.DigitalVideoDisc;
+import hust.soict.computerscience.aims.media.DigitalVideoDisc;
 
 public class TestPassingParameter {
 

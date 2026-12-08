@@ -1,0 +1,4 @@
+
+- Nếu không kiểm tra instanceof Media trước khi ép kiểu (Media) obj, chương trình sẽ ném ngoại lệ ClassCastException khi chạy; còn khi kiểm tra if (!(obj instanceof Media)) return false; thì phương thức sẽ trả về false một cách an toàn.
+- Mặc dù các phần tử trong danh sách mediae đều được khai báo với kiểu tham chiếu của lớp cha là Media, nhưng khi gọi m.toString() trong vòng lặp, chương trình tự động gọi đúng phiên bản toString() tương ứng với kiểu đối tượng thực tế lúc chạy (CompactDisc, DigitalVideoDisc, và Book).
+- Tại thời điểm biên dịch, trình biên dịch kiểm tra xem lớp Media có phương thức toString() hay không. Tại thời điểm chạy, JVM xác định kiểu thực tế của từng đối tượng mà biến m đang trỏ tới và thực thi phương thức toString() đã được ghi đè tương ứng trong lớp con đó.

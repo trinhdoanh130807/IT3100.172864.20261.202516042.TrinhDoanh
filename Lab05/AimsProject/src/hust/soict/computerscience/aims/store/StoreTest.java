@@ -1,6 +1,6 @@
 package hust.soict.computerscience.aims.store;
 
-import hust.soict.computerscience.aims.disc.DigitalVideoDisc;
+import hust.soict.computerscience.aims.media.DigitalVideoDisc;
 
 public class StoreTest {
     public static void main(String[] args) {
@@ -13,14 +13,14 @@ public class StoreTest {
         DigitalVideoDisc dvd3 = new DigitalVideoDisc("Animation",
                 "Aladin", 18.99f);
 
-        store.addDVD(dvd1);
-        store.addDVD(dvd2);
-        store.addDVD(dvd3);
+        store.addMedia(dvd1);
+        store.addMedia(dvd2);
+        store.addMedia(dvd3);
         store.print();
 
         System.out.println("\nTesting removeDVD");
-        store.removeDVD(dvd2);
-        store.removeDVD(dvd2); 
+        store.removeMedia(dvd2);
+        store.removeMedia(dvd2); 
         store.print();
     }
 }
