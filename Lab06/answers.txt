@@ -1,0 +1,40 @@
+Lab 06: GUI Programming with Swing
+===================================
+
+1.3. So sánh các thành phần của Swing và AWT
+--------------------------------------------
+
+1) So sánh top-level containers giữa Swing và AWT:
+- AWT (java.awt):
+  + Top-level containers gồm: Frame, Dialog, Applet.
+  + Các component con được thêm trực tiếp vào top-level container (ví dụ: add(new Label(...))).
+  + Là heavyweight components, phụ thuộc trực tiếp vào thành phần giao diện gốc (native peers) của hệ điều hành.
+- Swing (javax.swing):
+  + Top-level containers tương ứng gồm: JFrame, JDialog, JApplet.
+  + Các JComponent là lightweight components nên không được thêm trực tiếp lên top-level container, mà phải thêm thông qua content-pane lấy bằng getContentPane() (trả về một java.awt.Container).
+  + Swing kế thừa một phần nền tảng từ AWT (JFrame extends Frame, JDialog extends Dialog, JApplet extends Applet, và Container/LayoutManager/event vẫn dùng của AWT).
+  + JFrame hỗ trợ sẵn setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE), trong khi Frame của AWT cần đăng ký WindowListener để xử lý khi đóng cửa sổ.
+
+2) So sánh tên class của các component trong AWT và Swing:
+- Phần lớn các class component trong Swing giữ nguyên tên của AWT nhưng thêm tiền tố "J" ở đầu:
+  + Frame        -> JFrame
+  + Dialog       -> JDialog
+  + Applet       -> JApplet
+  + Panel        -> JPanel
+  + Label        -> JLabel
+  + Button       -> JButton
+  + TextField    -> JTextField
+  + TextArea     -> JTextArea
+- Ngoài ra, Swing còn bổ sung thêm các component cấp cao hơn như JMenuBar, JMenu, JMenuItem, JScrollPane, JToggleButton, JOptionPane,...
+- Package cũng khác nhau: AWT thuộc java.awt.*, còn Swing thuộc javax.swing.* (trong đó lớp cha JComponent vẫn kế thừa java.awt.Container).
+
+3) So sánh cách xử lý sự kiện (event-handling) giữa Swing và AWT:
+- Cách xử lý sự kiện trong AWT và Swing về cơ bản hoàn toàn giống nhau: cùng sử dụng mô hình Delegation Event Model và các interface/class sự kiện trong gói java.awt.event.* (như ActionListener, ActionEvent, WindowListener,...).
+- Cụ thể, trong cả AWTAccumulator và SwingAccumulator:
+  + Đều đăng ký listener cho ô nhập liệu bằng addActionListener(new TFInputListener()).
+  + Inner class TFInputListener đều implement ActionListener và ghi đè phương thức actionPerformed(ActionEvent evt) với phần xử lý logic giống hệt nhau.
+- Điểm khác biệt nhỏ là Swing cung cấp thêm một số event/listener chuyên biệt cho các component nâng cao của Swing (trong javax.swing.event.*).
+
+4) So sánh giao diện hiển thị (appearance) giữa ứng dụng Swing và AWT:
+- AWT (heavyweight): sử dụng trực tiếp các widget của hệ điều hành (OS native look and feel), nên giao diện phụ thuộc vào nền tảng chạy (Windows, macOS, Linux sẽ khác nhau về kiểu nút, viền, font chữ, màu sắc) và khó tùy biến đồng nhất trên mọi hệ điều hành.
+- Swing (lightweight): tự vẽ (render) toàn bộ component bằng mã Java (chỉ phần khung cửa sổ ngoài cùng của top-level container là dùng native). Do đó giao diện đồng nhất hơn giữa các nền tảng, sắc nét, hỗ trợ cơ chế Pluggable Look and Feel (PLAF) và dễ tùy biến chi tiết hơn (border, icon, layout, màu sắc, hiệu ứng,...).
