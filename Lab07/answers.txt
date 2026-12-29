@@ -1,0 +1,28 @@
+Lab 07: GUI Programming with JavaFX and Exception Handling
+=========================================================
+
+1. Câu hỏi Mục 11: Điều gì xảy ra nếu không cập nhật lớp Aims (và các nơi gọi play()) để bắt ngoại lệ PlayerException?
+----------------------------------------------------------------------------------------------------------------------
+- PlayerException kế thừa trực tiếp từ java.lang.Exception (không phải RuntimeException), nên đây là một checked exception.
+- Trình biên dịch Java bắt buộc mọi phương thức gọi đến play() (vốn đã khai báo throws PlayerException trong Playable, DigitalVideoDisc, CompactDisc và Track) phải:
+  1) Bao lời gọi trong khối try-catch để xử lý PlayerException, HOẶC
+  2) Tiếp tục khai báo throws PlayerException trên chữ ký phương thức gọi nó.
+- Nếu không cập nhật lớp Aims (hoặc MediaStore, ItemController, CartController) để bắt hoặc khai báo ném tiếp PlayerException, chương trình sẽ KHÔNG biên dịch được và báo lỗi:
+  "unreported exception PlayerException; must be caught or declared to be thrown".
+
+2. Xử lý ngoại lệ trong các lớp AIMS (Mục 9, 10, 12)
+----------------------------------------------------
+- PlayerException (extends Exception): checked exception được ném ra khi phát DVD, CD hoặc Track có độ dài <= 0. Trong CompactDisc.play(), nếu bất kỳ Track nào ném PlayerException thì CD bắt lại, ghi thông báo lỗi và ném tiếp PlayerException để nơi gọi xử lý.
+- LimitExceededException (extends Exception): checked exception được ném ra trong Cart.addMedia(Media) khi số lượng media trong giỏ đạt giới hạn MAX_NUMBERS_ORDERED (20).
+- NegativeCostException (extends IllegalArgumentException): unchecked exception được ném ra trong các constructor của Media và phương thức setCost(float) khi giá trị cost < 0, giúp ngăn tạo ra đối tượng Media không hợp lệ.
+- Trong Aims.java (CLI), khi bắt được ngoại lệ, chương trình in thông tin bằng e.getMessage(), e.toString(), e.printStackTrace() và hiển thị hộp thoại lỗi bằng JOptionPane. Trong giao diện JavaFX Customer (ItemController, CartController), ngoại lệ được bắt và hiển thị bằng JavaFX Alert (AlertType.ERROR).
+- Trong Media.java:
+  + equals(Object obj): hai Media được coi là bằng nhau khi có cùng title và cost. Đã kiểm tra obj == null và !(obj instanceof Media), đồng thời so sánh an toàn bằng Objects.equals và Float.compare để tránh NullPointerException và ClassCastException.
+  + compareTo(Media other): kiểm tra other == null (ném NullPointerException), sau đó so sánh theo title (bỏ qua hoa/thường và xử lý null an toàn), nếu title giống nhau thì so sánh tiếp theo cost.
+
+3. Các điểm lưu ý về JavaFX (Mục 3, 5, 6, 7)
+--------------------------------------------
+- Cấu trúc ứng dụng JavaFX gồm Stage (cửa sổ chính), Scene (một màn hình) và Scene Graph (cây các Node). Chuyển màn hình giữa Store và Cart được thực hiện bằng cách tải file FXML mới, gắn controller tương ứng rồi gọi stage.setScene(new Scene(root)).
+- Thứ tự vòng đời khi FXMLLoader load FXML: constructor của controller được gọi trước -> các trường gắn @FXML được inject -> phương thức initialize() được gọi một lần.
+- Trong Cart.java, itemsOrdered được chuyển từ ArrayList<Media> sang ObservableList<Media> (FXCollections.observableArrayList()) để TableView và FilteredList tự động quan sát thay đổi (thêm/xóa/lọc/đặt hàng) và cập nhật giao diện ngay lập tức, đồng thời ListChangeListener tự động cập nhật lại nhãn tổng tiền costLabel.
+- Trong Painter.fxml, để nhấn chuột đơn cũng vẽ được một chấm mà không cần sửa code Java trong PainterController, ta gán cả hai sự kiện On Mouse Dragged và On Mouse Pressed cùng trỏ tới phương thức drawingAreaMouseDragged.
